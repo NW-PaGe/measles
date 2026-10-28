@@ -1,5 +1,4 @@
 builds:
-  - genome/global
   - genome/north-america
 additional_inputs:
   - name: ppx_restricted
@@ -9,73 +8,54 @@ additional_inputs:
     metadata: ../placement/private_metadata.tsv
     sequences: ../placement/private_sequences.fasta
 files:
-    auspice_config: 'build-configs/state_focused/{build}.json'
+    auspice_config: "build-configs/state_focused/{build}.json"
 custom_subsample:
-    genome/global:
-        defaults:
-            exclude_ambiguous_dates_by: year
-        samples:
-            state:
-                query: division == "Washington" & institution == "Washington State Department of Health Public Health Labs, Division of Disease Control and Statistics"
-                max_sequences: 3000
-                min_length: 13000
-                min_date: "1950"
-                exclude:
-                    - defaults/dropped_strains.txt
-            continental:
-                query: division != "Washington" & region == "North America"
-                max_sequences: 1500
-                min_length: 13000
-                min_date: "1950"
-                exclude:
-                    - defaults/dropped_strains.txt
-            global:
-                query: region != "North America"
-                max_sequences: 3000
-                min_length: 13000
-                min_date: "1950"
-                include:
-                    - defaults/include_strains_genome.txt
-                exclude:
-                    - defaults/dropped_strains.txt
-            nearest-strains:
-                method: hamming
-                focal_sample: state
-                context_sample: global
-                k: 20
-                ignore_missing_data: all
-
     genome/north-america:
         defaults:
             exclude_ambiguous_dates_by: year
+            min_length: 13000
+            min_date: "1950"
+            exclude:
+                - defaults/dropped_strains.txt
         samples:
-            state:
-                query: division == "Washington" & institution == "Washington State Department of Health Public Health Labs, Division of Disease Control and Statistics"
-                max_sequences: 3000
+        #dropped samples: used for proximity sampling
+            state-focal:
+                query: focal == 'yes'
+                drop_sample: true
+            continental-all:
+                query: division != "Washington" & region == "North America"
+                max_sequences: 6000
+                drop_sample: true
+            global-all:
+                query: region != "North America"
+                max_sequences: 6000
                 min_length: 13000
-                min_date: "1950"
-                exclude:
-                    - defaults/dropped_strains.txt
+                drop_sample: true
+        # These are retained in the tree:
+            state:
+                query: >-
+                    division == "Washington" &
+                    institution == "Washington State Department of Health Public Health Labs, Division of Disease Control and Statistics"
+                max_sequences: 3000
             continental:
                 query: division != "Washington" & region == "North America"
-                max_sequences: 3000
-                min_length: 13000
-                min_date: "1950"
-                exclude:
-                    - defaults/dropped_strains.txt
-            global:
-                query: region != "North America"
-                max_sequences: 1500
-                min_length: 13000
-                min_date: "1950"
+                group_by:
+                    - division
+                    - month
+                    - year
+                max_sequences: 2000
                 include:
                     - defaults/include_strains_genome.txt
-                exclude:
-                    - defaults/dropped_strains.txt
-            nearest-strains:
+            continental-proximity:
                 method: hamming
-                focal_sample: state
-                context_sample: continental
+                focal_sample: state-focal
+                context_sample: continental-all
+                k: 20
+                ignore_missing_data: all
+            global-proximity:
+                method: hamming
+                focal_sample: state-focal
+                context_sample: global-all
                 k: 20
                 ignore_missing_data: all
 refine:
@@ -95,9 +75,8 @@ refine:
         --clock-filter-iqd 8
         --stochastic-resolve
         --divergence-units mutations
-
 export:
-    genome/global: &general_export
+    genome/north-america:
         metadata_columns:
             - strain
             - division
@@ -107,6 +86,8 @@ export:
             - PPX_accession
             - INSDC_accession
             - county
+            - wa_id
+            - focal
         color_by_metadata:
             - genotype
             - date
@@ -116,5 +97,3 @@ export:
             - country
             - genotype_ppx
             - dataUseTerms
-    genome/north-america:
-      <<: *general_export

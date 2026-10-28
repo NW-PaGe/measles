@@ -10,34 +10,42 @@ custom_subsample:
     genome/north-america:
         defaults:
             exclude_ambiguous_dates_by: year
+            min_length: 13000
+            min_date: "1950"
         samples:
-            state:
+            state-all:
                 query: division == "Washington" & institution == "Washington State Department of Health Public Health Labs, Division of Disease Control and Statistics"
-                max_sequences: 3000
-                min_length: 13000
-                min_date: "1950"
                 exclude:
                     - defaults/dropped_strains.txt
-            continental:
+            continental-all:
                 query: division != "Washington" & region == "North America"
-                max_sequences: 3000
-                min_length: 13000
-                min_date: "1950"
                 exclude:
                     - defaults/dropped_strains.txt
-            global:
+                drop_sample: true
+            global-all:
                 query: region != "North America"
-                max_sequences: 1500
-                min_length: 13000
-                min_date: "1950"
                 include:
                     - defaults/include_strains_genome.txt
                 exclude:
                     - defaults/dropped_strains.txt
-            nearest-strains:
+                drop_sample: true
+            continental:
+                query: division != "Washington" & region == "North America"
+                group_by:
+                  - division
+                  - month
+                  - year
+                max_sequences: 2000
+            state-proximity-continental:
                 method: hamming
-                focal_sample: state
-                context_sample: continental
+                focal_sample: state-all
+                context_sample: continental-all
+                k: 20
+                ignore_missing_data: all
+            state-proximity-global:
+                method: hamming
+                focal_sample: state-all
+                context_sample: global-all
                 k: 20
                 ignore_missing_data: all
 refine:
