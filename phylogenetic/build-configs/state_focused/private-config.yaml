@@ -43,7 +43,7 @@ custom_subsample:
                     - division
                     - month
                     - year
-                max_sequences: 2000
+                max_sequences: 1500
                 include:
                     - defaults/include_strains_genome.txt
             continental-proximity:
@@ -59,14 +59,6 @@ custom_subsample:
                 k: 20
                 ignore_missing_data: all
 refine:
-    genome/global: >-
-        --timetree
-        --coalescent opt
-        --date-inference marginal
-        --date-confidence
-        --clock-filter-iqd 8
-        --stochastic-resolve
-        --divergence-units mutations
     genome/north-america: >-
         --timetree
         --coalescent opt
@@ -75,6 +67,7 @@ refine:
         --clock-filter-iqd 8
         --stochastic-resolve
         --divergence-units mutations
+        --keep-ids <(cut -f 1 ../placement/private_metadata.tsv)
 export:
     genome/north-america:
         metadata_columns:
