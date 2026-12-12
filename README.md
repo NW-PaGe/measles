@@ -65,6 +65,18 @@ This build pulls from data from the Nextstrain dataset, which is curated from [N
 - **Expected Inputs**:
     - `measles/phylogenetic/data/sequences.fasta.zst` (containing viral genome sequences)
     - `measles/phylogenetic/data/metadata.tsv.zst` (with relevant sample information)
+- **Optional Inputs**: Investigations using private data can be included in `placement/private_sequences.fasta` and `placement/private_metadata.tsv`. These inputs serve as the focal genomes and metadata for the private build (see Subsampling below). The metadata should be formatted as in the example here:
+
+| accession	| date | focal | sample_ID | strain | sample_type | county | division | institution |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PP_XXXXX | YYYY-MM-DD | yes | 12345 | MeaNS2 ID | NP-swab | Chester County | Washington | Washington State Department of Public Health |
+
+*These fields should match the fields to comparable data on [Pathoplexus](https://pathoplexus.org/measles/search)
+
+### Subsampling
+There are two build configurations provided here for state-level surveillance.
+-  **Public Build**: The build specified by [`phylogenetic/build-configs/state_focused/public-config.yaml`](phylogenetic/build-configs/state_focused/public-config.yaml) is used to build the public-facing [dashboard](https://nextstrain.org/groups/wadoh/measles/wa/genome/). This build is used for vizualizing the publicly available data from Pathoplexus and curated by Nextstrain. This build includes all Washington sequences, with a sample of North American sequences as contextual data. Proximity sampling is used to enrich for the sequences from North America that are most similar to Washington sequences. Additional proximity sampling is used to include sequences from outside of North America, but only if they bear a low Hamming distance to Washington sequences.
+-  **Private Build**: The build specified [`phylogenetic/build-configs/state_focused/private-config.yaml`](phylogenetic/build-configs/state_focused/private-config.yaml) is used for outbreak analysis using an additional private data input. Subsampling is performed to include all private genomes, all Washington genomes, and additional genomes from North America as contextual data. Proximity sampling is performed to enrich for genomes that are most closely related to the **private (focal) sequences** rather than the Washington genomes. Genomes from outside of North America are included only if they bear low Hamming distances to the **private sequences**.
 
 ### Setup & Dependencies
 #### Installation
