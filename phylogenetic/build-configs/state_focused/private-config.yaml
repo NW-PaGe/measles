@@ -79,7 +79,7 @@ export:
             - PPX_accession
             - INSDC_accession
             - county
-            - wa_id
+            - sample_ID
             - focal
         color_by_metadata:
             - genotype
