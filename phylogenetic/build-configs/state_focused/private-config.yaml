@@ -21,7 +21,6 @@ custom_subsample:
         #dropped samples: used for proximity sampling
             state-focal:
                 query: focal == 'yes'
-                drop_sample: true
             continental-all:
                 query: division != "Washington" & region == "North America"
                 max_sequences: 6000
