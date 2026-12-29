@@ -69,7 +69,7 @@ This build pulls from data from the Nextstrain dataset, which is curated from [N
 
 | accession	| date | focal | sample_ID | strain | sample_type | county | division | institution |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| PP_XXXXX | YYYY-MM-DD | yes | 12345 | MeaNS2 ID | NP-swab | Chester County | Washington | Washington State Department of Public Health |
+| PP_XXXXX | YYYY-MM-DD | yes | 12345 | MeaNS2 ID | NP-swab | Chester County | Washington | Washington State Department of Health Public Health Labs, Division of Disease Control and Statistics |
 
 *These fields should match the fields to comparable data on [Pathoplexus](https://pathoplexus.org/measles/search)
 
