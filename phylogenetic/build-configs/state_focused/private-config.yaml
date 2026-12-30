@@ -49,12 +49,14 @@ custom_subsample:
                 method: hamming
                 focal_sample: state-focal
                 context_sample: continental-all
+                max_distance: 100
                 k: 20
                 ignore_missing_data: all
             global-proximity:
                 method: hamming
                 focal_sample: state-focal
                 context_sample: global-all
+                max_distance: 100
                 k: 20
                 ignore_missing_data: all
 refine:
